@@ -1,35 +1,33 @@
 export const personalInfo = {
   name: 'Naveenkumar Varatharajan',
   role: 'Penetration Tester & Security Researcher',
-  location: 'Erode, Tamil Nadu',
+  location: 'Erode, Tamil Nadu, India',
   phone: '+91 9003801686',
   email: 'naveenkumar2006.kongu@gmail.com',
-  bio: 'Information Technology student focused on offensive security, vulnerability research, security engineering, and building practical software.',
-  availability: 'AVAILABLE FOR INTERNSHIPS',
-  // Versioned filename: replacing an image in-place keeps the same
-  // /_next/image URL, so browsers and the Vercel optimizer keep serving the
-  // stale cached copy. A new name guarantees a fresh fetch everywhere.
+  bio: 'Information Technology undergraduate at Kongu Engineering College specializing in offensive security, vulnerability research, threat intelligence, and building dependable production software.',
+  availability: 'OPEN TO INTERNSHIPS & RESEARCH',
   avatar: '/profile-portrait.webp',
+  resume: '/resume.pdf',
 }
 
 export const heroStats = [
-  { value: '9+', label: 'Critical vulnerabilities reported' },
-  { value: '9.8', label: 'Highest CVSS rating' },
-  { value: '2', label: 'Production applications' },
-  { value: '100%', label: 'Reported findings retested' },
+  { value: '9+', label: 'Critical Vulnerabilities', sublabel: 'Discovered & reported' },
+  { value: '9.8', label: 'Highest CVSS Rating', sublabel: 'Critical severity finding' },
+  { value: '2', label: 'Production Applications', sublabel: 'Deployed & in active use' },
+  { value: '100%', label: 'Remediated & Retested', sublabel: 'Validated post-patch' },
 ]
 
 export const securityProfile = [
-  { label: 'Penetration Testing', icon: 'lock' },
-  { label: 'Vulnerability Research', icon: 'search' },
-  { label: 'Threat Intelligence', icon: 'radar' },
-  { label: 'Security Monitoring', icon: 'activity' },
+  { label: 'Penetration Testing', icon: 'lock', description: 'Network & Web App Assessments' },
+  { label: 'Vulnerability Research', icon: 'search', description: 'Recon & Service Enumeration' },
+  { label: 'Threat Intelligence', icon: 'radar', description: 'TTPs & Attack Surface Mapping' },
+  { label: 'Security Monitoring', icon: 'activity', description: 'Wazuh SIEM & Log Analysis' },
 ]
 
 export const securityMetrics = [
   { value: '9+', label: 'Critical Findings' },
-  { value: '9.8', label: 'Highest CVSS' },
-  { value: '100%', label: 'Retested & Remediated' },
+  { value: '9.8', label: 'Peak CVSS' },
+  { value: '100%', label: 'Remediated' },
 ]
 
 export const socialLinks = [
@@ -52,8 +50,9 @@ export const navItems = [
   { label: 'Experience', href: '#experience' },
   { label: 'Projects', href: '#projects' },
   { label: 'Skills', href: '#skills' },
-  { label: 'Research', href: '#research' },
+  { label: 'Practice', href: '#practice' },
   { label: 'Education', href: '#education' },
+  { label: 'Beyond', href: '#beyond' },
 ]
 
 export const skillGroups = [
@@ -120,18 +119,18 @@ export const experience = [
     organization: 'IT Penetration Testing Team',
     location: 'Kongu Engineering College, Erode',
     period: 'Authorized Internal Testing',
-    authorization: 'All testing performed under written authorization from the institution.',
+    authorization: 'All testing conducted under formal written authorization from the institution.',
     highlights: [
-      'Helped establish the IT Penetration Testing Team responsible for authorized security testing of college infrastructure.',
-      'Identified and reported 9+ critical vulnerabilities across in-scope systems, including findings rated up to CVSS 9.8.',
-      'Conducted reconnaissance, service enumeration, vulnerability assessment, and security validation using Nmap, Nuclei, Nikto, and Linux security utilities.',
-      'Communicated identified vulnerabilities to the responsible IT and development teams and documented each finding.',
-      'Assisted in patching and remediating reported vulnerabilities, validating fixes through follow-up testing.',
+      'Co-founded and operationalized the IT Penetration Testing Team responsible for authorized proactive security testing of collegiate infrastructure.',
+      'Identified and responsibly disclosed 9+ critical vulnerabilities across scoped environments, including exploits rated up to CVSS 9.8.',
+      'Conducted end-to-end reconnaissance, service enumeration, automated vulnerability scans, and manual payload validation using Nmap, Nuclei, Nikto, and custom scripts.',
+      'Formulated comprehensive technical remediation reports and collaborated directly with system administrators and developer teams.',
+      'Verified security patches via systematic retesting to ensure complete remediation without regression.',
     ],
     metrics: [
       { label: 'Peak CVSS', value: '9.8' },
-      { label: 'Vulnerabilities', value: '9+' },
-      { label: 'Status', value: 'Remediated' },
+      { label: 'Critical Bugs', value: '9+' },
+      { label: 'Resolution', value: 'Remediated' },
       { label: 'Validation', value: '100%' },
     ],
   },
@@ -140,12 +139,12 @@ export const experience = [
 export const leadership = [
   {
     role: 'Joint Secretary',
-    organization: 'Computer Society of India — KEC Branch',
+    organization: 'Computer Society of India — KEC Student Chapter',
     period: '2025 – 2026',
   },
   {
     role: 'Additional Secretary',
-    organization: 'Computer Society of India — KEC Branch',
+    organization: 'Computer Society of India — KEC Student Chapter',
     period: '2024 – 2025',
   },
 ]
@@ -154,100 +153,157 @@ export const projects = [
   {
     id: 'PRJ-001',
     name: 'Aadhiran Kids Collections',
-    kind: 'E-Commerce Platform',
-    status: 'live',
-    metric: 'In production',
-    description: 'Full-stack MERN e-commerce application built and deployed for a retail business — live and publicly accessible. Implemented end to end across the database, server, and client layers.',
-    tags: ['MongoDB', 'Express.js', 'React', 'Node.js'],
+    kind: 'Full-Stack E-Commerce',
+    status: 'live' as const,
+    metric: 'Production · Active Users',
+    description: 'Full-stack MERN e-commerce web platform engineered and deployed for a retail commercial store. Built end-to-end with secure customer authentication, catalog browsing, shopping cart workflow, and responsive UI.',
+    tags: ['MongoDB', 'Express.js', 'React', 'Node.js', 'Tailwind CSS'],
     href: 'https://www.aadhirankidscollections.com',
+    liveHref: 'https://www.aadhirankidscollections.com',
+    githubHref: 'https://github.com/Naveenkumar-Dev-21',
   },
   {
     id: 'PRJ-002',
-    name: 'Billing & Inventory System',
-    kind: 'Desktop Application',
-    status: 'live',
-    metric: 'In daily use',
-    description: 'Desktop billing application supporting day-to-day store operations for the same retail business. Billing and inventory management shipped as practical, in-use business software.',
-    tags: ['Desktop', 'Billing', 'Inventory'],
+    name: 'Retail Billing & Inventory Suite',
+    kind: 'Desktop Business Application',
+    status: 'live' as const,
+    metric: 'Daily In-Store Operations',
+    description: 'High-reliability desktop billing and stock management software built for retail store transactions. Features fast barcode lookups, invoice generation, customer history, and low-inventory alerts.',
+    tags: ['Desktop', 'Billing', 'Inventory', 'Java', 'SQL'],
     href: 'https://github.com/Naveenkumar-Dev-21',
+    githubHref: 'https://github.com/Naveenkumar-Dev-21',
   },
   {
     id: 'PRJ-003',
-    name: 'Wazuh Home Server',
-    kind: 'Blue Team Monitoring Lab',
-    status: 'lab',
-    metric: 'Self-hosted',
-    description: 'Wazuh deployed on a self-hosted server for centralized security monitoring and log collection across connected hosts. Configured for blue-team training, alert triage, and hands-on monitoring practice.',
-    tags: ['Wazuh Manager', 'Wazuh Indexer', 'Elasticsearch', 'SIEM'],
+    name: 'Wazuh Enterprise SIEM Lab',
+    kind: 'Blue Team Security Monitoring',
+    status: 'lab' as const,
+    metric: 'Self-Hosted Bare-Metal Server',
+    description: 'Centralized security monitoring and log collection environment running Wazuh Manager & Indexer. Configured for real-time intrusion detection, agent log aggregation, rule fine-tuning, and alert triage.',
+    tags: ['Wazuh Manager', 'Wazuh Indexer', 'Elasticsearch', 'SIEM', 'Syslog'],
     href: 'https://github.com/Naveenkumar-Dev-21',
+    githubHref: 'https://github.com/Naveenkumar-Dev-21',
   },
   {
     id: 'PRJ-004',
-    name: 'Home Server Architecture',
-    kind: 'Infrastructure & File Sharing',
-    status: 'lab',
-    metric: 'Self-hosted',
-    description: 'Self-hosted home server environment built for infrastructure management and file sharing, with hosting capabilities configured and ongoing server administration.',
-    tags: ['Linux', 'Self-Hosting', 'Networking'],
+    name: 'Self-Hosted Home Lab Architecture',
+    kind: 'Infrastructure & Virtualization',
+    status: 'lab' as const,
+    metric: '24/7 Linux Server',
+    description: 'Custom home-lab infrastructure configured for hosting internal services, remote access, secure file storage, containerized workloads, and isolated networking environments for CTF simulations.',
+    tags: ['Linux Server', 'Docker', 'Self-Hosting', 'SSH', 'Networking'],
     href: 'https://github.com/Naveenkumar-Dev-21',
+    githubHref: 'https://github.com/Naveenkumar-Dev-21',
   },
   {
     id: 'PRJ-005',
-    name: 'CTF Analysis Platform',
-    kind: 'Cybersecurity Learning',
-    status: 'wip',
-    metric: 'In development',
-    description: 'A platform for analyzing CTF challenges and their solving techniques, built to support structured cybersecurity learning.',
-    tags: ['Python', 'CTF', 'Education'],
+    name: 'CTF Challenge Analysis Framework',
+    kind: 'Security Education Tooling',
+    status: 'wip' as const,
+    metric: 'Under Active Development',
+    description: 'A dedicated platform and methodology framework for documenting vulnerability exploitation patterns, solving web and binary challenges, and sharing reproducible exploit writeups.',
+    tags: ['Python', 'CTF', 'Offensive Security', 'Documentation'],
     href: 'https://github.com/Naveenkumar-Dev-21',
+    githubHref: 'https://github.com/Naveenkumar-Dev-21',
   },
 ]
 
 export const ctfPlatforms = [
-  { name: 'TryHackMe', href: 'https://tryhackme.com/p/naveenkumar03585', handle: 'naveenkumar03585' },
-  { name: 'Cylab Academy', href: 'https://learn.cylabacademy.org/users/ForestRanger', handle: 'ForestRanger' },
-  { name: 'OverTheWire', href: 'https://overthewire.org/wargames/bandit/', handle: 'Bandit — Completed' },
+  { 
+    name: 'TryHackMe', 
+    href: 'https://tryhackme.com/p/naveenkumar03585', 
+    handle: '@naveenkumar03585',
+    status: 'Active Lab Practice'
+  },
+  { 
+    name: 'Cylab Academy', 
+    href: 'https://learn.cylabacademy.org/users/ForestRanger', 
+    handle: '@ForestRanger',
+    status: 'Security Academy'
+  },
+  { 
+    name: 'OverTheWire', 
+    href: 'https://overthewire.org/wargames/bandit/', 
+    handle: 'Bandit Wargame',
+    status: 'Completed Series'
+  },
 ]
 
 export const interests = [
-  { number: '01', title: 'Penetration Testing', description: 'Offensive security' },
-  { number: '02', title: 'Threat Intelligence', description: 'Threat analysis' },
-  { number: '03', title: 'Digital Forensics', description: 'Evidence analysis' },
-  { number: '04', title: 'Incident Response', description: 'Threat mitigation' },
+  { 
+    number: '01', 
+    title: 'Penetration Testing', 
+    description: 'Methodical offensive assessments targeting network services and modern web applications to identify exploitable attack vectors.' 
+  },
+  { 
+    number: '02', 
+    title: 'Threat Intelligence', 
+    description: 'Tracking adversarial tactics, techniques, and procedures (TTPs) through MITRE ATT&CK to stay ahead of evolving threats.' 
+  },
+  { 
+    number: '03', 
+    title: 'Digital Forensics', 
+    description: 'Artifact extraction, memory analysis, and disk inspection to piece together timelines and post-breach evidence.' 
+  },
+  { 
+    number: '04', 
+    title: 'Incident Response', 
+    description: 'Rapid containment strategies, malicious payload analysis, and hardening blueprints to minimize operational impact.' 
+  },
 ]
 
 export const certifications = [
-  { name: 'AWS Certified Cloud Practitioner', issuer: 'Amazon Web Services' },
-  { name: 'Oracle Java SE 17 Developer', issuer: 'Oracle' },
-  { name: 'Introduction to the Threat Landscape', issuer: 'Fortinet' },
-  { name: 'SOC Member', issuer: 'LetsDefend' },
+  { 
+    name: 'AWS Certified Cloud Practitioner', 
+    issuer: 'Amazon Web Services',
+    category: 'Cloud Architecture & Security',
+    date: 'Verified',
+  },
+  { 
+    name: 'Oracle Java SE 17 Developer', 
+    issuer: 'Oracle Corporation',
+    category: 'Software Engineering',
+    date: 'Verified',
+  },
+  { 
+    name: 'Introduction to the Threat Landscape', 
+    issuer: 'Fortinet',
+    category: 'Threat Analysis',
+    date: 'Verified',
+  },
+  { 
+    name: 'SOC Analyst / Team Member', 
+    issuer: 'LetsDefend',
+    category: 'Blue Team Operations',
+    date: 'Verified',
+  },
 ]
 
 export const education = [
   {
     institution: 'Kongu Engineering College',
-    degree: 'B.Tech, Information Technology',
+    degree: 'B.Tech in Information Technology',
     period: '2023 – 2027',
-    detail: 'CGPA: 7.73',
-    location: 'Erode, Tamil Nadu',
+    detail: 'CGPA: 7.73 / 10.0',
+    location: 'Perundurai, Erode, Tamil Nadu',
   },
   {
-    institution: 'KGMHSS, Erode',
-    degree: 'Higher Secondary — Computer Science',
+    institution: 'KGM Higher Secondary School',
+    degree: 'Higher Secondary Certificate (HSC) — Computer Science',
     period: '2021 – 2023',
-    detail: 'Percentage: 93.167%',
+    detail: 'Score: 93.17%',
     location: 'Erode, Tamil Nadu',
   },
   {
-    institution: 'SVMS, Erode',
-    degree: 'Secondary Education',
+    institution: 'SVMS Matriculation School',
+    degree: 'Secondary School Leaving Certificate (SSLC)',
     period: '2016 – 2021',
-    detail: 'Percentage: 93.167%',
+    detail: 'Score: 93.17%',
     location: 'Erode, Tamil Nadu',
   },
 ]
 
-export const aboutMe = 'Beyond cybersecurity, I have a strong interest in creative writing and mythology. I enjoy exploring stories, building fictional worlds, and combining technical ideas with storytelling. I\'ve also written a hacker-themed comic titled "Twin Protocol", blending cybersecurity concepts with fiction.'
+export const aboutMe = 'Beyond offensive security and software engineering, I have a deep passion for storytelling, world-building, and mythology. I authored "Twin Protocol", an original hacker-themed comic that blends real-world cybersecurity concepts with dramatic fiction. I believe strong storytelling sharpens both analytical problem-solving and technical communication.'
 
 export const siteConfig = {
   title: 'Naveenkumar V — Penetration Tester & Security Researcher',

@@ -2,6 +2,7 @@ export interface SectionHeadingProps {
   number?: string
   title: string
   subtitle?: string
+  badge?: string
 }
 
 export interface NavItem {
@@ -47,23 +48,30 @@ export interface Project {
   description: string
   tags: string[]
   href: string
+  githubHref?: string
+  liveHref?: string
 }
 
 export interface CTFPlatform {
   name: string
   href: string
   handle: string
+  status?: string
 }
 
 export interface Interest {
   number: string
   title: string
   description: string
+  highlights?: string
 }
 
 export interface Certification {
   name: string
   issuer: string
+  category?: string
+  date?: string
+  verifyUrl?: string
 }
 
 export interface EducationItem {
@@ -77,11 +85,13 @@ export interface EducationItem {
 export interface HeroStat {
   value: string
   label: string
+  sublabel?: string
 }
 
 export interface SecurityProfileItem {
   label: string
   icon: string
+  description?: string
 }
 
 export interface SecurityMetric {
@@ -103,4 +113,6 @@ export interface PersonalInfo {
   email: string
   bio: string
   availability: string
+  avatar: string
+  resume: string
 }

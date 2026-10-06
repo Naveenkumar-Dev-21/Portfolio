@@ -25,26 +25,22 @@ export function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <button
-        className="p-2 rounded-lg bg-surface border border-border transition-colors"
-        aria-label="Toggle theme"
-      >
-        <Sun className="w-5 h-5 text-text-secondary" aria-hidden="true" />
-      </button>
+      <div className="w-9 h-9 rounded-lg bg-surface border border-border" />
     )
   }
 
   return (
     <button
       onClick={toggleTheme}
-      className="p-2 rounded-lg bg-surface border border-border hover:border-accent/50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      className="p-2 rounded-lg bg-surface border border-border hover:border-accent/50 text-text-secondary hover:text-text-primary transition-all duration-200 shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+      title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
       aria-pressed={isDark}
     >
       {isDark ? (
-        <Sun className="w-5 h-5 text-text-primary" aria-hidden="true" />
+        <Sun className="w-4 h-4 text-amber-400 transition-transform hover:rotate-45" aria-hidden="true" />
       ) : (
-        <Moon className="w-5 h-5 text-text-primary" aria-hidden="true" />
+        <Moon className="w-4 h-4 text-text-primary transition-transform hover:-rotate-12" aria-hidden="true" />
       )}
     </button>
   )

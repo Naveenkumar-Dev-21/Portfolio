@@ -7,27 +7,31 @@
     --font-titillium: 'Titillium Web', system-ui, sans-serif;
     --font-geist-mono: 'Geist Mono', monospace;
     
-    --background: 250 250 249;
+    --background: 248 249 250;
     --surface: 255 255 255;
-    --surface-elevated: 245 245 244;
-    --border: 231 229 228;
-    --text-primary: 28 25 23;
-    --text-secondary: 87 83 78;
-    --text-muted: 168 162 158;
+    --surface-elevated: 241 243 245;
+    --border: 226 230 234;
+    --text-primary: 24 28 32;
+    --text-secondary: 82 92 102;
+    --text-muted: 140 150 160;
     --accent: 5 150 105;
     --accent-muted: 4 120 87;
+    --accent-glow: 16 185 129;
+    --cyber-danger: 239 68 68;
   }
 
   .dark {
-    --background: 11 15 14;
-    --surface: 17 23 21;
-    --surface-elevated: 21 28 25;
-    --border: 37 48 44;
-    --text-primary: 241 245 243;
-    --text-secondary: 154 168 162;
-    --text-muted: 104 117 111;
-    --accent: 77 184 126;
-    --accent-muted: 58 143 96;
+    --background: 10 14 13;
+    --surface: 15 21 19;
+    --surface-elevated: 20 28 25;
+    --border: 30 42 38;
+    --text-primary: 236 244 240;
+    --text-secondary: 148 166 158;
+    --text-muted: 96 114 106;
+    --accent: 74 222 128;
+    --accent-muted: 34 197 94;
+    --accent-glow: 74 222 128;
+    --cyber-danger: 248 113 113;
   }
 
   * {
@@ -39,16 +43,29 @@
   }
 
   body {
-    @apply bg-background text-text-primary font-sans antialiased;
+    @apply bg-background text-text-primary font-sans antialiased selection:bg-accent/30 selection:text-text-primary;
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
-  }
-
-  ::selection {
-    @apply bg-accent/30 text-text-primary;
+    overflow-x: hidden;
   }
 
   :focus-visible {
     @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-background;
+  }
+
+  /* Cyber Hacker Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--background));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--border));
+    border-radius: 2px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--accent) / 0.8);
+    box-shadow: 0 0 10px rgba(var(--accent-glow), 0.5);
   }
 }
 
@@ -68,6 +85,69 @@
   .prose strong {
     @apply text-text-primary font-medium;
   }
+
+  /* Cyber HUD Card */
+  .hud-card {
+    @apply relative bg-surface/90 backdrop-blur-md border border-border rounded-xl transition-all duration-300;
+  }
+
+  .hud-card:hover {
+    @apply border-accent/50 shadow-[0_0_25px_rgba(74,222,128,0.12)];
+  }
+
+  /* Cyber Corner Accents */
+  .cyber-brackets {
+    position: relative;
+  }
+  .cyber-brackets::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid rgb(var(--accent));
+    border-left: 2px solid rgb(var(--accent));
+    pointer-events: none;
+  }
+  .cyber-brackets::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 8px;
+    height: 8px;
+    border-bottom: 2px solid rgb(var(--accent));
+    border-right: 2px solid rgb(var(--accent));
+    pointer-events: none;
+  }
+
+  /* Scanline effect */
+  .scanlines {
+    background: linear-gradient(
+      rgba(18, 16, 16, 0) 50%, 
+      rgba(0, 0, 0, 0.25) 50%
+    ), linear-gradient(
+      90deg,
+      rgba(255, 0, 0, 0.03),
+      rgba(0, 255, 0, 0.01),
+      rgba(0, 0, 255, 0.03)
+    );
+    background-size: 100% 3px, 3px 100%;
+  }
+
+  /* Glowing Badges */
+  .badge-cyber {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 text-caption font-mono rounded border transition-all;
+  }
+
+  .badge-critical {
+    @apply bg-red-500/15 text-red-400 border-red-500/30 shadow-[0_0_12px_rgba(239,68,68,0.2)];
+  }
+
+  .badge-accent {
+    @apply bg-accent/15 text-accent border-accent/30 shadow-[0_0_12px_rgba(74,222,128,0.2)];
+  }
 }
 
 @layer utilities {
@@ -75,34 +155,49 @@
     text-wrap: balance;
   }
 
-  .animate-fade-up {
-    animation: fadeUp 0.6s ease-out forwards;
+  .text-glow {
+    text-shadow: 0 0 10px rgba(var(--accent-glow), 0.5);
   }
 
-  .animate-slide-up {
-    animation: slideUp 0.5s ease-out forwards;
+  .text-glow-red {
+    text-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+  }
+
+  .bg-grid-cyber {
+    background-size: 32px 32px;
+    background-image: 
+      linear-gradient(to right, rgba(var(--border), 0.4) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(var(--border), 0.4) 1px, transparent 1px);
+  }
+
+  .bg-radial-hud {
+    background: radial-gradient(circle at 50% 20%, rgba(var(--accent), 0.12) 0%, transparent 60%);
+  }
+
+  .animate-pulse-slow {
+    animation: pulseSlow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-scanline {
+    animation: scanline 8s linear infinite;
   }
 }
 
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
+@keyframes pulseSlow {
+  0%, 100% {
     opacity: 1;
-    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.35;
   }
 }
 
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
+@keyframes scanline {
+  0% {
+    background-position: 0 0;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  100% {
+    background-position: 0 100%;
   }
 }
 
@@ -115,13 +210,6 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-@media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }

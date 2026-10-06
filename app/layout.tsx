@@ -2,14 +2,13 @@ import type { Metadata, Viewport } from 'next'
 import { Titillium_Web, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import { Navbar } from '@/components/navbar'
+import { HudStatusBar } from '@/components/hud-status-bar'
 import { Footer } from '@/components/footer'
 import { CustomCursor } from '@/components/custom-cursor'
 import { siteConfig } from '@/lib/data'
 
 const titillium = Titillium_Web({
   subsets: ['latin'],
-  // Titillium Web ships static weights only (no 500). We load the ones the
-  // UI uses; `font-medium` (500) resolves to the nearest loaded face.
   weight: ['300', '400', '600', '700'],
   variable: '--font-titillium',
   display: 'swap',
@@ -24,7 +23,7 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const viewport: Viewport = {
-  themeColor: '#FAFAF9',
+  themeColor: '#0A0E0D',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -75,7 +74,7 @@ export const metadata: Metadata = {
   },
   manifest: '/site.webmanifest',
   other: {
-    'theme-color': '#0B0F0E',
+    'theme-color': '#0A0E0D',
   },
 }
 
@@ -151,8 +150,11 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen flex flex-col">
+      <body className="min-h-screen flex flex-col bg-background text-text-primary">
         <Navbar />
+        <div className="pt-16">
+          <HudStatusBar />
+        </div>
         <main className="flex-1" id="main-content">
           {children}
         </main>
