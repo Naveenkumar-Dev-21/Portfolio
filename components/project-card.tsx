@@ -105,7 +105,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
                 href={project.liveHref || project.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-body-sm font-semibold text-background bg-accent hover:bg-accent-muted rounded-lg px-3 py-1.5 transition-colors"
+                className="inline-flex items-center gap-1.5 text-body-sm font-semibold text-[#0B0D10] bg-accent hover:bg-accent-muted rounded-lg px-3 py-1.5 transition-colors"
                 aria-label={`Visit ${project.name} live demo`}
               >
                 <Globe className="w-3.5 h-3.5" aria-hidden="true" />

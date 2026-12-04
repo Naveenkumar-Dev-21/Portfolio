@@ -48,7 +48,7 @@ export function Projects() {
                 onClick={() => setActiveFilter(f.key)}
                 aria-pressed={activeFilter === f.key}
                 className={`px-3 py-1.5 rounded-md text-caption font-medium transition-colors ${
-                  activeFilter === f.key ? 'bg-accent text-background font-semibold' : 'text-text-secondary hover:text-text-primary'
+                  activeFilter === f.key ? 'bg-accent text-[#0B0D10] font-semibold' : 'text-text-secondary hover:text-text-primary'
                 }`}
               >
                 {f.label} ({f.count})

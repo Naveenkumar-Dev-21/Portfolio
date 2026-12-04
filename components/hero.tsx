@@ -37,7 +37,7 @@ export function Hero() {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-accent text-background text-body-sm font-semibold hover:bg-accent-muted transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-accent text-[#0B0D10] text-body-sm font-semibold hover:bg-accent-muted transition-colors"
             >
               <span>View My Work</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />

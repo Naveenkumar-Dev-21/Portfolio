@@ -55,7 +55,7 @@ export function Contact() {
                 <div className="flex flex-wrap items-center gap-3 mb-6">
                   <a
                     href={`mailto:${personalInfo.email}`}
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-accent text-background font-semibold hover:bg-accent-muted transition-colors"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-accent text-[#0B0D10] font-semibold hover:bg-accent-muted transition-colors"
                   >
                     <Mail className="w-4 h-4" aria-hidden="true" />
                     <span>Email me</span>
