@@ -10,8 +10,8 @@ export function ThemeToggle() {
   useEffect(() => {
     setMounted(true)
     const saved = localStorage.getItem('theme')
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-    const initialDark = saved ? saved === 'dark' : prefersDark
+    // Dark-first design; only explicit saved choice overrides.
+    const initialDark = saved ? saved === 'dark' : true
     setIsDark(initialDark)
     document.documentElement.classList.toggle('dark', initialDark)
   }, [])

@@ -1,23 +1,18 @@
-'use client'
-
 import { SectionHeadingProps } from '@/lib/types'
 
-export function SectionHeading({ number, title, subtitle, badge }: SectionHeadingProps) {
+export function SectionHeading({ number, title, subtitle, badge, id }: SectionHeadingProps) {
   return (
-    <header className="mb-10 md:mb-14">
-      <div className="flex items-center gap-2 mb-3">
-        {number && (
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-caption font-mono font-medium bg-accent/10 text-accent border border-accent/25 tracking-wide">
-            {number}
-          </span>
-        )}
+    <header className="mb-10 md:mb-12">
+      <div className="flex items-center gap-3 mb-3">
+        {number && <span className="eyebrow text-accent">{number}</span>}
+        {number && <span className="h-px w-8 bg-border" aria-hidden="true" />}
         {badge && (
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-caption font-mono text-text-muted bg-surface border border-border">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-caption font-mono text-text-muted bg-surface border border-border">
             {badge}
           </span>
         )}
       </div>
-      <h2 className="font-sans text-heading-1 font-bold text-text-primary tracking-tight">
+      <h2 id={id} className="font-sans text-heading-1 font-semibold text-text-primary tracking-tight text-balance">
         {title}
       </h2>
       {subtitle && (

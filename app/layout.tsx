@@ -1,29 +1,27 @@
 import type { Metadata, Viewport } from 'next'
-import { Titillium_Web, JetBrains_Mono } from 'next/font/google'
+import { Inter, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import { Navbar } from '@/components/navbar'
-import { HudStatusBar } from '@/components/hud-status-bar'
 import { Footer } from '@/components/footer'
 import { CustomCursor } from '@/components/custom-cursor'
-import { siteConfig } from '@/lib/data'
+import { personalInfo, siteConfig } from '@/lib/data'
 
-const titillium = Titillium_Web({
+const inter = Inter({
   subsets: ['latin'],
-  weight: ['300', '400', '600', '700'],
-  variable: '--font-titillium',
+  variable: '--font-inter',
   display: 'swap',
   preload: true,
 })
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
-  variable: '--font-geist-mono',
+  variable: '--font-jetbrains-mono',
   display: 'swap',
   preload: true,
 })
 
 export const viewport: Viewport = {
-  themeColor: '#0A0E0D',
+  themeColor: '#0B0D10',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -33,11 +31,12 @@ export const metadata: Metadata = {
   title: siteConfig.title,
   description: siteConfig.description,
   metadataBase: new URL(siteConfig.url),
+  applicationName: siteConfig.name,
   openGraph: {
     title: siteConfig.title,
     description: siteConfig.description,
     url: siteConfig.url,
-    siteName: 'Naveenkumar V',
+    siteName: siteConfig.name,
     type: 'website',
     locale: 'en_US',
     images: [
@@ -45,7 +44,7 @@ export const metadata: Metadata = {
         url: siteConfig.ogImage,
         width: 1200,
         height: 630,
-        alt: 'Naveenkumar V — Penetration Tester & Security Researcher',
+        alt: `${siteConfig.name} — ${personalInfo.name}, ${personalInfo.designation}`,
       },
     ],
   },
@@ -54,7 +53,6 @@ export const metadata: Metadata = {
     title: siteConfig.title,
     description: siteConfig.description,
     images: [siteConfig.ogImage],
-    creator: '@naveenkumar_dev',
   },
   robots: {
     index: true,
@@ -70,20 +68,18 @@ export const metadata: Metadata = {
   icons: {
     icon: '/favicon.svg',
     shortcut: '/favicon.svg',
-    apple: '/favicon.svg',
+    apple: '/apple-touch-icon.png',
   },
   manifest: '/site.webmanifest',
-  other: {
-    'theme-color': '#0A0E0D',
-  },
 }
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  name: 'Naveenkumar V',
+  name: personalInfo.name,
+  alternateName: personalInfo.alias,
   url: siteConfig.url,
-  image: `${siteConfig.url}${siteConfig.ogImage}`,
+  image: `${siteConfig.url}${personalInfo.avatar}`,
   sameAs: [
     'https://github.com/Naveenkumar-Dev-21',
     'https://www.linkedin.com/in/naveenkumarv-varatharajan',
@@ -92,7 +88,7 @@ const jsonLd = {
     'https://www.youtube.com/channel/UCffZTsvM49AFjviY3RrtjRQ',
     'https://rangerblogs.hashnode.dev',
   ],
-  jobTitle: 'Penetration Tester & Security Researcher',
+  jobTitle: 'Security Researcher | Penetration Tester | Software Engineer',
   worksFor: {
     '@type': 'Organization',
     name: 'Kongu Engineering College',
@@ -104,10 +100,14 @@ const jsonLd = {
   knowsAbout: [
     'Penetration Testing',
     'Vulnerability Assessment',
+    'Vulnerability Research',
     'Web Application Security',
+    'Responsible Disclosure',
     'Threat Intelligence',
     'Security Monitoring',
     'Blue Team Operations',
+    'Wazuh SIEM',
+    'Security Engineering',
     'Python',
     'Java',
     'JavaScript',
@@ -117,32 +117,23 @@ const jsonLd = {
     'Docker',
     'AWS',
   ],
-  description: 'Information Technology student and penetration tester focused on offensive security, vulnerability research, security engineering, and building practical software.',
-  email: 'mailto:naveenkumar2006.kongu@gmail.com',
+  description: personalInfo.bio,
+  email: `mailto:${personalInfo.email}`,
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${titillium.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`dark ${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <script
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
                 try {
                   var theme = localStorage.getItem('theme');
-                  var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                  var isDark = theme ? theme === 'dark' : prefersDark;
+                  // Dark-first design; only an explicit saved choice overrides.
+                  var isDark = theme ? theme === 'dark' : true;
                   document.documentElement.classList.toggle('dark', isDark);
                 } catch (e) {}
               })();
@@ -151,11 +142,10 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen flex flex-col bg-background text-text-primary">
+        <noscript><style>{`.reveal{opacity:1!important;transform:none!important}`}</style></noscript>
+        <a href="#main-content" className="skip-link">Skip to main content</a>
         <Navbar />
-        <div className="pt-16">
-          <HudStatusBar />
-        </div>
-        <main className="flex-1" id="main-content">
+        <main className="flex-1 pt-16" id="main-content">
           {children}
         </main>
         <Footer />

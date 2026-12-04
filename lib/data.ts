@@ -1,10 +1,15 @@
 export const personalInfo = {
   name: 'Naveenkumar Varatharajan',
+  /** Website identity alias. */
+  alias: 'FORESTRANGER',
+  /** Required designation line. */
+  designation: 'Security Researcher | Penetration Tester | Software Engineer',
   role: 'Penetration Tester & Security Researcher',
   location: 'Erode, Tamil Nadu, India',
   phone: '+91 9003801686',
   email: 'naveenkumar2006.kongu@gmail.com',
-  bio: 'Information Technology undergraduate at Kongu Engineering College specializing in offensive security, vulnerability research, threat intelligence, and building dependable production software.',
+  bio: 'Information Technology student at Kongu Engineering College building a career at the intersection of offensive security and software engineering. I perform authorized penetration testing, research and responsibly disclose real vulnerabilities, and build dependable production software.',
+  shortBio: 'Security researcher and software engineer. Authorized penetration testing, vulnerability research with responsible disclosure, Wazuh SIEM security monitoring, and production-grade software engineering.',
   availability: 'OPEN TO INTERNSHIPS & RESEARCH',
   avatar: '/profile-portrait.webp',
   resume: '/resume.pdf',
@@ -49,10 +54,10 @@ export const navItems = [
   { label: 'About', href: '#about' },
   { label: 'Experience', href: '#experience' },
   { label: 'Projects', href: '#projects' },
+  { label: 'Research', href: '#research' },
   { label: 'Skills', href: '#skills' },
-  { label: 'Practice', href: '#practice' },
-  { label: 'Education', href: '#education' },
-  { label: 'Beyond', href: '#beyond' },
+  { label: 'Certifications', href: '#certifications' },
+  { label: 'Contact', href: '#contact' },
 ]
 
 export const skillGroups = [
@@ -65,14 +70,8 @@ export const skillGroups = [
       'Reconnaissance',
       'Service Enumeration',
       'Privilege Escalation',
-      'Threat Intelligence',
       'Security Monitoring',
       'Blue Team Fundamentals',
-    ],
-  },
-  {
-    label: 'Security Tools',
-    items: [
       'Nmap',
       'Nuclei',
       'Nikto',
@@ -87,19 +86,13 @@ export const skillGroups = [
       'Python',
       'Bash',
       'Java',
-    ],
-  },
-  {
-    label: 'Web Development',
-    items: [
-      'MongoDB',
-      'Express.js',
       'React',
       'Node.js',
+      'Express.js',
     ],
   },
   {
-    label: 'Infrastructure',
+    label: 'Infrastructure and DevOps',
     items: [
       'Linux Administration',
       'Docker',
@@ -108,6 +101,18 @@ export const skillGroups = [
       'AWS EC2',
       'AWS S3',
       'Self-Hosting',
+      'MongoDB',
+    ],
+  },
+  {
+    label: 'AI and Research',
+    items: [
+      'Vulnerability Research',
+      'Threat Intelligence',
+      'CTF Analysis & Methodology',
+      'Responsible Disclosure',
+      'Technical Documentation',
+      'AI-based CTF Solver Project',
     ],
   },
 ]
@@ -157,10 +162,15 @@ export const projects = [
     status: 'live' as const,
     metric: 'Production · Active Users',
     description: 'Full-stack MERN e-commerce web platform engineered and deployed for a retail commercial store. Built end-to-end with secure customer authentication, catalog browsing, shopping cart workflow, and responsive UI.',
+    contribution: 'Engineered and deployed the full-stack MERN platform end-to-end, including secure customer authentication, catalog, cart workflow, and responsive UI.',
     tags: ['MongoDB', 'Express.js', 'React', 'Node.js', 'Tailwind CSS'],
     href: 'https://www.aadhirankidscollections.com',
     liveHref: 'https://www.aadhirankidscollections.com',
     githubHref: 'https://github.com/Naveenkumar-Dev-21',
+    screenshot: '/projects/aadhiran-kids-collections.webp',
+    screenshotAlt: 'Screenshot of the Aadhiran Kids Collections live e-commerce storefront',
+    screenshotWidth: 1440,
+    screenshotHeight: 900,
   },
   {
     id: 'PRJ-002',
@@ -169,6 +179,7 @@ export const projects = [
     status: 'live' as const,
     metric: 'Daily In-Store Operations',
     description: 'High-reliability desktop billing and stock management software built for retail store transactions. Features fast barcode lookups, invoice generation, customer history, and low-inventory alerts.',
+    contribution: 'Designed and built the desktop billing and stock-management software for retail store transactions.',
     tags: ['Desktop', 'Billing', 'Inventory', 'Java', 'SQL'],
     href: 'https://github.com/Naveenkumar-Dev-21',
     githubHref: 'https://github.com/Naveenkumar-Dev-21',
@@ -180,6 +191,7 @@ export const projects = [
     status: 'lab' as const,
     metric: 'Self-Hosted Bare-Metal Server',
     description: 'Centralized security monitoring and log collection environment running Wazuh Manager & Indexer. Configured for real-time intrusion detection, agent log aggregation, rule fine-tuning, and alert triage.',
+    contribution: 'Self-hosted and configured Wazuh Manager & Indexer, agent log aggregation, rule fine-tuning, and alert triage.',
     tags: ['Wazuh Manager', 'Wazuh Indexer', 'Elasticsearch', 'SIEM', 'Syslog'],
     href: 'https://github.com/Naveenkumar-Dev-21',
     githubHref: 'https://github.com/Naveenkumar-Dev-21',
@@ -191,6 +203,7 @@ export const projects = [
     status: 'lab' as const,
     metric: '24/7 Linux Server',
     description: 'Custom home-lab infrastructure configured for hosting internal services, remote access, secure file storage, containerized workloads, and isolated networking environments for CTF simulations.',
+    contribution: 'Configured custom infrastructure for internal services, remote access, secure file storage, containerized workloads, and isolated networking for CTF simulations.',
     tags: ['Linux Server', 'Docker', 'Self-Hosting', 'SSH', 'Networking'],
     href: 'https://github.com/Naveenkumar-Dev-21',
     githubHref: 'https://github.com/Naveenkumar-Dev-21',
@@ -202,6 +215,7 @@ export const projects = [
     status: 'wip' as const,
     metric: 'Under Active Development',
     description: 'A dedicated platform and methodology framework for documenting vulnerability exploitation patterns, solving web and binary challenges, and sharing reproducible exploit writeups.',
+    contribution: 'Designing a methodology framework for documenting exploitation patterns and sharing reproducible exploit writeups.',
     tags: ['Python', 'CTF', 'Offensive Security', 'Documentation'],
     href: 'https://github.com/Naveenkumar-Dev-21',
     githubHref: 'https://github.com/Naveenkumar-Dev-21',
@@ -306,8 +320,146 @@ export const education = [
 export const aboutMe = 'Beyond offensive security and software engineering, I have a deep passion for storytelling, world-building, and mythology. I authored "Twin Protocol", an original hacker-themed comic that blends real-world cybersecurity concepts with dramatic fiction. I believe strong storytelling sharpens both analytical problem-solving and technical communication.'
 
 export const siteConfig = {
-  title: 'Naveenkumar V — Penetration Tester & Security Researcher',
-  description: 'Portfolio of Naveenkumar V — penetration tester, security researcher, and Information Technology student focused on offensive security, vulnerability research, and security engineering.',
-  url: 'https://naveenkumarv.dev',
+  name: 'FORESTRANGER',
+  title: 'FORESTRANGER — Naveenkumar Varatharajan | Security Researcher, Penetration Tester & Software Engineer',
+  description: 'FORESTRANGER — portfolio of Naveenkumar Varatharajan. Security researcher, penetration tester, and software engineer: authorized penetration testing, vulnerability research with responsible disclosure, Wazuh SIEM security monitoring, and production software engineering.',
+  url: 'https://forestranger.dev',
   ogImage: '/og-image.svg',
+  productionUrl: 'https://forestranger.dev',
 }
+/* ============================================================
+   RESEARCH
+   Everything below is drawn from existing content + verified
+   public repositories. No publications, experiments, or results
+   are invented; empty categories are represented honestly.
+   ============================================================ */
+
+export const researchInterests = interests
+
+export const activeExperiments = [
+  {
+    id: 'exp-siem',
+    title: 'Wazuh SIEM hardening & detection engineering',
+    area: 'Blue Team / Security Monitoring',
+    status: 'Ongoing',
+    description:
+      'Self-hosted Wazuh Manager & Indexer lab on bare metal: agent log aggregation, rule fine-tuning, intrusion detection, and alert triage.',
+    href: 'https://github.com/Naveenkumar-Dev-21/Wazuh_simulation',
+    linkLabel: 'Wazuh_simulation repository',
+  },
+  {
+    id: 'exp-homelab',
+    title: 'Isolated home-lab & CTF environments',
+    area: 'Infrastructure',
+    status: 'Ongoing',
+    description:
+      '24/7 Linux server hosting internal services, secure file storage, containerized workloads, and isolated networks for CTF simulations.',
+  },
+  {
+    id: 'exp-ctf-framework',
+    title: 'CTF Challenge Analysis Framework',
+    area: 'Security Research Tooling',
+    status: 'Under active development',
+    description:
+      'Platform and methodology framework for documenting vulnerability exploitation patterns, solving web and binary challenges, and sharing reproducible writeups.',
+    href: 'https://github.com/Naveenkumar-Dev-21',
+    linkLabel: 'GitHub',
+  },
+  {
+    id: 'exp-ctf-ai',
+    title: 'AI-based CTF solver with contextual reasoning',
+    area: 'AI-assisted Security Research',
+    status: 'Research prototype',
+    description:
+      'Public research project exploring semantic retrieval, embeddings, autonomous solver agents, secure sandboxing, and contextual reasoning for CTF challenges.',
+    href: 'https://github.com/Naveenkumar-Dev-21/ctf_ai',
+    linkLabel: 'ctf_ai repository',
+  },
+  {
+    id: 'exp-training',
+    title: 'Continuous offensive & blue-team practice',
+    area: 'Security Training',
+    status: 'Ongoing',
+    description:
+      'TryHackMe rooms, Cylab Academy labs, and OverTheWire Bandit wargames (Bandit series completed, Levels 0–34).',
+    href: 'https://github.com/Naveenkumar-Dev-21/bandit_writeups',
+    linkLabel: 'bandit_writeups repository',
+  },
+]
+
+export const publications = [
+  {
+    title: 'OverTheWire: Bandit — Full Walkthrough (Levels 0–34)',
+    type: 'Technical writeup',
+    venue: 'GitHub',
+    href: 'https://github.com/Naveenkumar-Dev-21/bandit_writeups',
+    linkLabel: 'Read writeups',
+  },
+  {
+    title: 'Twin Protocol',
+    type: 'Original cybersecurity comic',
+    venue: 'Author',
+  },
+  {
+    title: 'ForestRanger technical blog',
+    type: 'Blog',
+    venue: 'Hashnode',
+    href: 'https://rangerblogs.hashnode.dev',
+    linkLabel: 'Read articles',
+  },
+  {
+    title: 'Sanitized vulnerability case study — CVSS 9.8 critical finding (authorized)',
+    type: 'Sanitized technical case study',
+    venue: 'On this site',
+    href: '#experience',
+    linkLabel: 'Read case study',
+  },
+]
+
+export const technicalDocumentation = [
+  {
+    title: 'OverTheWire Bandit writeups repository',
+    type: 'Security training documentation',
+    href: 'https://github.com/Naveenkumar-Dev-21/bandit_writeups',
+  },
+  {
+    title: 'Wazuh simulation lab repository',
+    type: 'SIEM lab documentation',
+    href: 'https://github.com/Naveenkumar-Dev-21/Wazuh_simulation',
+  },
+  {
+    title: 'CTF Challenge Analysis Framework documentation',
+    type: 'Project documentation',
+    href: 'https://github.com/Naveenkumar-Dev-21',
+  },
+]
+
+/* CTF achievements reuse ctfPlatforms (TryHackMe, Cylab, OverTheWire). */
+export const hackathons: { title: string; organization?: string; detail?: string; href?: string }[] = []
+
+export const achievements = [
+  {
+    title: 'Co-founder & member, IT Penetration Testing Team',
+    organization: 'Kongu Engineering College',
+    detail: 'Authorized proactive security testing; 9+ critical vulnerabilities reported; 100% remediation validated.',
+    category: 'Leadership' as const,
+  },
+  {
+    title: 'OverTheWire Bandit series completed (Levels 0–34)',
+    organization: 'OverTheWire',
+    href: 'https://github.com/Naveenkumar-Dev-21/bandit_writeups',
+    category: 'CTF' as const,
+  },
+  {
+    title: 'Active TryHackMe practitioner',
+    organization: 'TryHackMe',
+    href: 'https://tryhackme.com/p/naveenkumar03585',
+    category: 'CTF' as const,
+  },
+  {
+    title: 'Active Cylab Academy practitioner',
+    organization: 'Cylab Academy',
+    href: 'https://learn.cylabacademy.org/users/ForestRanger',
+    category: 'CTF' as const,
+  },
+]

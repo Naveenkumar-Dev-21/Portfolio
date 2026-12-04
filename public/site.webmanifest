@@ -1,12 +1,18 @@
 {
-  "name": "Naveenkumar V — Penetration Tester & Security Researcher",
-  "short_name": "Naveenkumar V",
-  "description": "Portfolio of Naveenkumar V — penetration tester, security researcher, and Information Technology student focused on offensive security, vulnerability research, and security engineering.",
+  "name": "FORESTRANGER \u2014 Naveenkumar Varatharajan",
+  "short_name": "FORESTRANGER",
+  "description": "FORESTRANGER \u2014 Naveenkumar Varatharajan. Security researcher, penetration tester, and software engineer.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0B0F0E",
-  "theme_color": "#0B0F0E",
+  "background_color": "#0B0D10",
+  "theme_color": "#0B0D10",
   "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
     {
       "src": "/favicon-192x192.png",
       "sizes": "192x192",

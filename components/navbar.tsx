@@ -1,9 +1,9 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
-import { Menu, X, FileText, ArrowUpRight } from 'lucide-react'
-import { navItems, personalInfo } from '@/lib/data'
+import { Menu, X, Download, ArrowUpRight } from 'lucide-react'
+import { navItems, personalInfo, siteConfig } from '@/lib/data'
 import { NavItem } from '@/lib/types'
 import { ThemeToggle } from './theme-toggle'
 
@@ -11,29 +11,24 @@ export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('')
-  const [isMounted, setIsMounted] = useState(false)
+
+  const closeMobileMenu = useCallback(() => setIsMobileMenuOpen(false), [])
 
   useEffect(() => {
-    setIsMounted(true)
+    const sectionIds = navItems.map((i) => i.href.replace('#', '')).filter((id) => id !== 'contact')
 
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20)
-
-      // Active section observer
-      const sections = ['about', 'experience', 'projects', 'skills', 'practice', 'education', 'beyond']
-      const scrollPosition = window.scrollY + 200
-
-      for (const sectionId of sections) {
-        const el = document.getElementById(sectionId)
-        if (el) {
-          const top = el.offsetTop
-          const height = el.offsetHeight
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(`#${sectionId}`)
-            break
-          }
+      setIsScrolled(window.scrollY > 12)
+      const scrollPosition = window.scrollY + 120
+      let current = ''
+      for (const id of sectionIds) {
+        const el = document.getElementById(id)
+        if (el && el.offsetTop <= scrollPosition && el.offsetTop + el.offsetHeight > scrollPosition) {
+          current = `#${id}`
+          break
         }
       }
+      setActiveSection(current)
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true })
@@ -41,47 +36,48 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  if (!isMounted) {
-    return (
-      <header className="fixed top-0 left-0 right-0 z-50 h-16" aria-label="Main navigation">
-        <div className="max-w-7xl mx-auto px-container h-full flex items-center justify-between" />
-      </header>
-    )
-  }
+  // Close on Escape + lock body scroll while open
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeMobileMenu()
+    }
+    if (isMobileMenuOpen) {
+      document.addEventListener('keydown', onKeyDown)
+      document.body.style.overflow = 'hidden'
+    }
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
+      document.body.style.overflow = ''
+    }
+  }, [isMobileMenuOpen, closeMobileMenu])
 
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 h-16 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-background/85 backdrop-blur-md border-b border-border/80 shadow-sm'
-          : 'bg-transparent'
+        isScrolled ? 'bg-background/85 backdrop-blur-md border-b border-border' : 'bg-background/60 backdrop-blur-sm border-b border-transparent'
       }`}
       aria-label="Main navigation"
     >
-      <div className="max-w-7xl mx-auto px-container h-full flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-container h-full flex items-center justify-between gap-4">
         <Link
-          href="#"
-          className="group flex items-center gap-2.5 font-mono text-body font-semibold text-text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-md px-1.5 py-1"
-          aria-label={`${personalInfo.name} - Home`}
+          href="#top"
+          className="group flex items-center gap-2 font-mono text-body font-semibold text-text-primary rounded-md px-1 py-1"
+          aria-label={`${siteConfig.name} — home`}
+          onClick={closeMobileMenu}
         >
-          <span className="w-2.5 h-2.5 rounded-full bg-accent animate-pulse" aria-hidden="true" />
-          <span className="tracking-tight group-hover:text-accent transition-colors">
-            NV<span className="text-accent">.</span>dev
-          </span>
+          <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
+          <span className="tracking-tight group-hover:text-accent transition-colors">{siteConfig.name}</span>
         </Link>
 
-        {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-1 bg-surface-elevated/60 border border-border/60 rounded-full px-3 py-1 backdrop-blur-sm">
+        <nav className="hidden lg:flex items-center gap-1" aria-label="Primary">
           {navItems.map((item: NavItem) => {
             const isActive = activeSection === item.href
             return (
               <Link
                 key={item.label}
                 href={item.href}
-                className={`text-body-sm font-medium transition-all duration-200 px-3 py-1.5 rounded-full ${
-                  isActive
-                    ? 'bg-accent/15 text-accent font-semibold shadow-sm'
-                    : 'text-text-secondary hover:text-text-primary hover:bg-surface/80'
+                className={`text-body-sm font-medium transition-colors px-3 py-1.5 rounded-md ${
+                  isActive ? 'text-accent' : 'text-text-secondary hover:text-text-primary'
                 }`}
               >
                 {item.label}
@@ -90,35 +86,30 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Right Action Buttons */}
         <div className="hidden md:flex items-center gap-3">
           <a
             href={personalInfo.resume}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 text-body-sm font-medium text-text-secondary hover:text-text-primary transition-colors px-3 py-1.5 rounded-md hover:bg-surface border border-transparent hover:border-border"
+            download
+            className="inline-flex items-center gap-1.5 text-body-sm font-medium text-text-secondary hover:text-text-primary transition-colors px-3 py-1.5 rounded-md hover:bg-surface border border-transparent hover:border-border"
           >
-            <FileText className="w-4 h-4 text-accent" aria-hidden="true" />
+            <Download className="w-4 h-4 text-accent" aria-hidden="true" />
             <span>Resume</span>
           </a>
-
           <ThemeToggle />
-
-          <a
+          <Link
             href="#contact"
-            className="flex items-center gap-1.5 text-body-sm font-medium text-text-primary bg-accent/15 border border-accent/30 rounded-lg px-4 py-2 hover:bg-accent/25 hover:border-accent/50 transition-all duration-200 shadow-sm"
+            className="inline-flex items-center gap-1.5 text-body-sm font-semibold text-accent bg-accent/10 border border-accent/30 rounded-lg px-4 py-2 hover:bg-accent/20 hover:border-accent/50 transition-all"
           >
-            <span>Let's Connect</span>
-            <ArrowUpRight className="w-4 h-4 text-accent" aria-hidden="true" />
-          </a>
+            <span>Contact</span>
+            <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
         </div>
 
-        {/* Mobile Hamburger Button */}
         <div className="flex items-center gap-2 md:hidden">
           <ThemeToggle />
           <button
             className="p-2 text-text-primary hover:text-accent transition-colors border border-border rounded-lg bg-surface/50"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            onClick={() => setIsMobileMenuOpen((v) => !v)}
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-menu"
             aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
@@ -128,49 +119,46 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Drawer Menu */}
+      {/* Mobile drawer */}
       <div
         id="mobile-menu"
-        className={`md:hidden fixed inset-x-0 top-16 bg-background/95 backdrop-blur-xl border-b border-border shadow-xl transition-all duration-300 ease-in-out overflow-hidden ${
-          isMobileMenuOpen ? 'max-h-[85vh] opacity-100 py-6' : 'max-h-0 opacity-0 py-0'
+        className={`md:hidden fixed inset-x-0 top-16 bg-background/95 backdrop-blur-xl border-b border-border shadow-xl transition-all duration-300 overflow-y-auto ${
+          isMobileMenuOpen ? 'max-h-[85vh] opacity-100 py-4' : 'max-h-0 opacity-0 py-0 pointer-events-none'
         }`}
         role="navigation"
         aria-label="Mobile navigation"
+        aria-hidden={!isMobileMenuOpen}
       >
-        <div className="px-container space-y-4">
-          <div className="grid grid-cols-2 gap-2">
-            {navItems.map((item: NavItem) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                className="flex items-center justify-between p-3 rounded-lg bg-surface-elevated/70 border border-border/50 text-body font-medium text-text-secondary hover:text-accent hover:border-accent/30 transition-all"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                <span>{item.label}</span>
-                <span className="text-accent text-caption">→</span>
-              </Link>
-            ))}
-          </div>
-
-          <div className="pt-4 border-t border-border flex flex-col gap-3">
+        <div className="px-container space-y-2">
+          {navItems.map((item: NavItem) => (
+            <Link
+              key={item.label}
+              href={item.href}
+              className="flex items-center justify-between p-3 rounded-lg bg-surface border border-border text-body font-medium text-text-secondary hover:text-accent hover:border-accent/30 transition-all"
+              onClick={closeMobileMenu}
+            >
+              <span>{item.label}</span>
+              <span className="text-accent" aria-hidden="true">→</span>
+            </Link>
+          ))}
+          <div className="pt-3 border-t border-border flex flex-col gap-2">
             <a
               href={personalInfo.resume}
-              target="_blank"
-              rel="noopener noreferrer"
+              download
               className="flex items-center justify-center gap-2 p-3 rounded-lg border border-border text-body font-medium text-text-primary hover:bg-surface transition-colors"
-              onClick={() => setIsMobileMenuOpen(false)}
+              onClick={closeMobileMenu}
             >
-              <FileText className="w-4 h-4 text-accent" />
+              <Download className="w-4 h-4 text-accent" aria-hidden="true" />
               <span>Download Resume (PDF)</span>
             </a>
-            <a
+            <Link
               href="#contact"
-              className="flex items-center justify-center gap-2 p-3 rounded-lg bg-accent/20 border border-accent/40 text-body font-medium text-text-primary hover:bg-accent/30 transition-colors"
-              onClick={() => setIsMobileMenuOpen(false)}
+              className="flex items-center justify-center gap-2 p-3 rounded-lg bg-accent/15 border border-accent/40 text-body font-medium text-text-primary hover:bg-accent/25 transition-colors"
+              onClick={closeMobileMenu}
             >
-              <span>Contact & Profiles</span>
-              <ArrowUpRight className="w-4 h-4 text-accent" />
-            </a>
+              <span>Contact</span>
+              <ArrowUpRight className="w-4 h-4 text-accent" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </div>

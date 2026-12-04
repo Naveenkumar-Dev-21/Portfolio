@@ -119,7 +119,7 @@ export function CyberTerminal() {
             <p><strong className="text-text-primary">Title:</strong> Penetration Tester & Security Researcher</p>
             <p><strong className="text-text-primary">College:</strong> Kongu Engineering College (B.Tech IT, 2023–2027)</p>
             <p><strong className="text-text-primary">Certifications:</strong> AWS Cloud Practitioner · Oracle Java SE 17 · Fortinet · LetsDefend SOC</p>
-            <p><strong className="text-text-primary">Creative:</strong> Author of cybersecurity comic "Twin Protocol"</p>
+            <p><strong className="text-text-primary">Creative:</strong> Author of cybersecurity comic &quot;Twin Protocol&quot;</p>
           </div>
         )
         break

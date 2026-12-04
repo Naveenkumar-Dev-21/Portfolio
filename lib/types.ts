@@ -3,6 +3,8 @@ export interface SectionHeadingProps {
   title: string
   subtitle?: string
   badge?: string
+  /** id for the <h2>, used by aria-labelledby on the section. */
+  id?: string
 }
 
 export interface NavItem {
@@ -46,10 +48,17 @@ export interface Project {
   status: 'live' | 'lab' | 'wip'
   metric: string
   description: string
+  /** My contribution to this project (restated from the project description; nothing invented). */
+  contribution?: string
   tags: string[]
   href: string
   githubHref?: string
   liveHref?: string
+  /** Local real screenshot in /public. Omitted when no screenshot exists. */
+  screenshot?: string
+  screenshotAlt?: string
+  screenshotWidth?: number
+  screenshotHeight?: number
 }
 
 export interface CTFPlatform {
@@ -71,7 +80,37 @@ export interface Certification {
   issuer: string
   category?: string
   date?: string
+  /** Official verification link. Only set when a real verification URL is known. */
   verifyUrl?: string
+  /** Link to issuer page when no per-credential verification URL exists. */
+  issuerUrl?: string
+}
+
+export interface Achievement {
+  title: string
+  organization?: string
+  detail?: string
+  href?: string
+  category?: 'CTF' | 'Hackathon' | 'Competition' | 'Leadership'
+}
+
+export interface ResearchItem {
+  id: string
+  title: string
+  area: string
+  status?: string
+  description: string
+  href?: string
+  linkLabel?: string
+}
+
+export interface Publication {
+  title: string
+  type: string
+  venue?: string
+  href?: string
+  linkLabel?: string
+  year?: string
 }
 
 export interface EducationItem {
@@ -107,6 +146,10 @@ export interface YouTubeChannel {
 
 export interface PersonalInfo {
   name: string
+  /** Website identity alias. */
+  alias: string
+  /** Required designation line. */
+  designation: string
   role: string
   location: string
   phone: string

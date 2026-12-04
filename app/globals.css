@@ -2,35 +2,39 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ============================================================
+   FORESTRANGER — Premium Security Portfolio
+   Design tokens. Dark-first; light mode retained (theme toggle).
+   ============================================================ */
+
 @layer base {
   :root {
-    --font-titillium: 'Titillium Web', system-ui, sans-serif;
-    --font-geist-mono: 'Geist Mono', monospace;
-    
+    /* Light mode (secondary). Dark tokens live under `.dark`. */
     --background: 248 249 250;
     --surface: 255 255 255;
     --surface-elevated: 241 243 245;
     --border: 226 230 234;
     --text-primary: 24 28 32;
     --text-secondary: 82 92 102;
-    --text-muted: 140 150 160;
-    --accent: 5 150 105;
-    --accent-muted: 4 120 87;
-    --accent-glow: 16 185 129;
-    --cyber-danger: 239 68 68;
+    --text-muted: 104 113 126;
+    --accent: 63 161 63;
+    --accent-muted: 53 138 53;
+    --accent-glow: 99 179 99;
+    --cyber-danger: 185 28 28;
   }
 
   .dark {
-    --background: 10 14 13;
-    --surface: 15 21 19;
-    --surface-elevated: 20 28 25;
-    --border: 30 42 38;
-    --text-primary: 236 244 240;
-    --text-secondary: 148 166 158;
-    --text-muted: 96 114 106;
-    --accent: 74 222 128;
-    --accent-muted: 34 197 94;
-    --accent-glow: 74 222 128;
+    /* Premium professional palette */
+    --background: 11 13 16; /* #0B0D10 */
+    --surface: 18 22 28; /* #12161C */
+    --surface-elevated: 21 26 33; /* #151A21 */
+    --border: 37 43 51; /* #252B33 */
+    --text-primary: 241 243 245; /* #F1F3F5 */
+    --text-secondary: 146 155 168; /* #929BA8 */
+    --text-muted: 139 147 161; /* #8B93A1 */
+    --accent: 139 226 139; /* #8BE28B */
+    --accent-muted: 111 200 111;
+    --accent-glow: 139 226 139;
     --cyber-danger: 248 113 113;
   }
 
@@ -40,11 +44,12 @@
 
   html {
     @apply scroll-smooth;
+    color-scheme: dark;
   }
 
   body {
-    @apply bg-background text-text-primary font-sans antialiased selection:bg-accent/30 selection:text-text-primary;
-    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    @apply bg-background text-text-primary font-sans antialiased;
+    @apply selection:bg-accent/25 selection:text-text-primary;
     overflow-x: hidden;
   }
 
@@ -52,101 +57,81 @@
     @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-background;
   }
 
-  /* Cyber Hacker Scrollbar */
+  /* Quiet, premium scrollbar */
   ::-webkit-scrollbar {
-    width: 6px;
+    width: 8px;
+    height: 8px;
   }
   ::-webkit-scrollbar-track {
     background: rgb(var(--background));
   }
   ::-webkit-scrollbar-thumb {
     background: rgb(var(--border));
-    border-radius: 2px;
+    border-radius: 4px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgb(var(--accent) / 0.8);
-    box-shadow: 0 0 10px rgba(var(--accent-glow), 0.5);
+    background: rgb(var(--text-muted) / 0.8);
+  }
+
+  /* Skip link */
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100]
+      focus:bg-accent focus:text-background focus:px-4 focus:py-2 focus:rounded-md focus:font-medium;
   }
 }
 
 @layer components {
+  /* Consistent section label / eyebrow */
+  .eyebrow {
+    @apply font-mono text-caption font-medium uppercase tracking-[0.14em] text-text-muted;
+  }
+
   .prose {
     @apply text-text-secondary;
   }
-
   .prose p {
     @apply leading-relaxed;
   }
-
   .prose a {
     @apply text-accent no-underline hover:underline transition-colors;
   }
-
   .prose strong {
     @apply text-text-primary font-medium;
   }
 
-  /* Cyber HUD Card */
+  /* Card */
   .hud-card {
-    @apply relative bg-surface/90 backdrop-blur-md border border-border rounded-xl transition-all duration-300;
+    @apply relative bg-surface-elevated/80 backdrop-blur-sm border border-border rounded-xl transition-all duration-300;
   }
-
   .hud-card:hover {
-    @apply border-accent/50 shadow-[0_0_25px_rgba(74,222,128,0.12)];
+    @apply border-accent/40;
   }
 
-  /* Cyber Corner Accents */
+  .card {
+    @apply bg-surface-elevated border border-border rounded-xl transition-all duration-300;
+  }
+  .card:hover {
+    @apply border-accent/40;
+  }
+
+  /* Kept for compatibility — flattened to premium style */
   .cyber-brackets {
-    position: relative;
-  }
-  .cyber-brackets::before {
-    content: '';
-    position: absolute;
-    top: -1px;
-    left: -1px;
-    width: 8px;
-    height: 8px;
-    border-top: 2px solid rgb(var(--accent));
-    border-left: 2px solid rgb(var(--accent));
-    pointer-events: none;
-  }
-  .cyber-brackets::after {
-    content: '';
-    position: absolute;
-    bottom: -1px;
-    right: -1px;
-    width: 8px;
-    height: 8px;
-    border-bottom: 2px solid rgb(var(--accent));
-    border-right: 2px solid rgb(var(--accent));
-    pointer-events: none;
+    @apply relative;
   }
 
-  /* Scanline effect */
-  .scanlines {
-    background: linear-gradient(
-      rgba(18, 16, 16, 0) 50%, 
-      rgba(0, 0, 0, 0.25) 50%
-    ), linear-gradient(
-      90deg,
-      rgba(255, 0, 0, 0.03),
-      rgba(0, 255, 0, 0.01),
-      rgba(0, 0, 255, 0.03)
-    );
-    background-size: 100% 3px, 3px 100%;
-  }
-
-  /* Glowing Badges */
   .badge-cyber {
-    @apply inline-flex items-center gap-1.5 px-2.5 py-1 text-caption font-mono rounded border transition-all;
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 text-caption font-mono rounded-md border transition-all;
   }
-
   .badge-critical {
-    @apply bg-red-500/15 text-red-400 border-red-500/30 shadow-[0_0_12px_rgba(239,68,68,0.2)];
+    @apply bg-red-500/10 text-red-400 border-red-500/30;
+  }
+  .badge-accent {
+    @apply bg-accent/10 text-accent border-accent/30;
   }
 
-  .badge-accent {
-    @apply bg-accent/15 text-accent border-accent/30 shadow-[0_0_12px_rgba(74,222,128,0.2)];
+  .scanlines {
+    background-image: linear-gradient(rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.15) 50%);
+    background-size: 100% 4px;
   }
 }
 
@@ -154,44 +139,34 @@
   .text-balance {
     text-wrap: balance;
   }
-
   .text-glow {
-    text-shadow: 0 0 10px rgba(var(--accent-glow), 0.5);
+    text-shadow: none;
   }
-
   .text-glow-red {
-    text-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+    text-shadow: none;
   }
-
   .bg-grid-cyber {
     background-size: 32px 32px;
-    background-image: 
-      linear-gradient(to right, rgba(var(--border), 0.4) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(var(--border), 0.4) 1px, transparent 1px);
+    background-image: linear-gradient(to right, rgba(var(--border), 0.35) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(var(--border), 0.35) 1px, transparent 1px);
   }
-
-  .bg-radial-hud {
-    background: radial-gradient(circle at 50% 20%, rgba(var(--accent), 0.12) 0%, transparent 60%);
-  }
-
   .animate-pulse-slow {
     animation: pulseSlow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   }
-
   .animate-scanline {
     animation: scanline 8s linear infinite;
   }
 }
 
 @keyframes pulseSlow {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 1;
   }
   50% {
-    opacity: 0.35;
+    opacity: 0.4;
   }
 }
-
 @keyframes scanline {
   0% {
     background-position: 0 0;
@@ -199,6 +174,19 @@
   100% {
     background-position: 0 100%;
   }
+}
+
+/* Scroll reveal (respects reduced motion) */
+.reveal {
+  min-width: 0;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -212,5 +200,9 @@
   }
   html {
     scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
 }
