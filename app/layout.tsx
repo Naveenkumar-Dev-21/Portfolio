@@ -131,6 +131,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: `
               (function() {
                 try {
+                  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+                } catch (e) {}
+                try {
                   var theme = localStorage.getItem('theme');
                   // Dark-first design; only an explicit saved choice overrides.
                   var isDark = theme ? theme === 'dark' : true;

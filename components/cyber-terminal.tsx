@@ -16,7 +16,7 @@ export function CyberTerminal() {
   const [history, setHistory] = useState<HistoryEntry[]>([])
   const [isExpanded, setIsExpanded] = useState(false)
   const [copied, setCopied] = useState(false)
-  const bottomRef = useRef<HTMLDivElement>(null)
+  const scrollRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
 
   // Initial welcome message
@@ -37,8 +37,11 @@ export function CyberTerminal() {
     ])
   }, [])
 
+  // Scroll only the terminal's inner buffer — never the page.
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
+    const el = scrollRef.current
+    if (!el) return
+    el.scrollTop = el.scrollHeight
   }, [history])
 
   const executeCommand = (cmd: string) => {
@@ -231,6 +234,7 @@ export function CyberTerminal() {
 
       {/* Terminal Screen & Scanline Backdrop */}
       <div 
+        ref={scrollRef}
         className={`p-4 sm:p-5 font-mono overflow-y-auto bg-surface/95 scanlines ${
           isExpanded ? 'h-[calc(100%-88px)]' : 'h-72 sm:h-80'
         }`}
@@ -264,7 +268,6 @@ export function CyberTerminal() {
               spellCheck="false"
             />
           </form>
-          <div ref={bottomRef} />
         </div>
       </div>
 
