@@ -28,7 +28,7 @@ export function Skills() {
             const GroupIcon = groupIcons[group.label] || Code2
             return (
               <Reveal key={groupIndex} delay={groupIndex * 60}>
-                <div className="rounded-2xl bg-surface border border-border p-6 h-full">
+                <div className="rounded-2xl bg-surface border border-border p-6 h-full transition-all duration-300 hover:border-accent/30">
                   <div className="flex items-center justify-between mb-5 pb-4 border-b border-border">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-center flex-shrink-0">
@@ -47,7 +47,7 @@ export function Skills() {
                     {group.items.map((item, index) => (
                       <li
                         key={index}
-                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-elevated border border-border text-body-sm text-text-secondary"
+                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-elevated border border-border text-body-sm text-text-secondary transition-all duration-200 hover:border-accent/40 hover:text-text-primary hover:-translate-y-0.5"
                       >
                         <SkillIcon name={item} className="w-4 h-4" />
                         <span>{item}</span>

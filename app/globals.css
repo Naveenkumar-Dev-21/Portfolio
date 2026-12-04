@@ -114,6 +114,31 @@
     @apply border-accent/40;
   }
 
+
+  /* Subtle premium sheen on hover */
+  .card-shine::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(120deg, transparent 30%, rgba(var(--accent), 0.06) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.7s ease;
+  }
+  .card-shine:hover::after {
+    transform: translateX(120%);
+  }
+
+  /* Interactive lift */
+  .lift {
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .lift:hover {
+    transform: translateY(-3px);
+    border-color: rgb(var(--accent) / 0.4);
+    box-shadow: 0 12px 30px -16px rgba(0, 0, 0, 0.6);
+  }
+
   /* Kept for compatibility — flattened to premium style */
   .cyber-brackets {
     @apply relative;
@@ -205,4 +230,5 @@
     opacity: 1;
     transform: none;
   }
+  .lift:hover, .card-shine::after, .card-shine:hover::after { transform: none; }
 }

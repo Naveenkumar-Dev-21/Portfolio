@@ -23,7 +23,7 @@ export function Research() {
             </h3>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {researchInterests.map((interest) => (
-                <div key={interest.number} className="p-5 rounded-xl bg-surface border border-border">
+                <div key={interest.number} className="p-5 rounded-xl bg-surface border border-border transition-all duration-300 hover:border-accent/40 hover:-translate-y-0.5">
                   <span className="font-mono text-caption text-accent">{interest.number}</span>
                   <h4 className="font-sans text-body font-semibold text-text-primary mt-2 mb-1.5">{interest.title}</h4>
                   <p className="text-caption text-text-secondary leading-relaxed">{interest.description}</p>
@@ -42,7 +42,7 @@ export function Research() {
             </h3>
             <div className="grid md:grid-cols-2 gap-4">
               {activeExperiments.map((item) => (
-                <div key={item.id} className="p-5 rounded-xl bg-surface border border-border flex flex-col">
+                <div key={item.id} className="p-5 rounded-xl bg-surface border border-border flex flex-col transition-all duration-300 hover:border-accent/40 hover:-translate-y-0.5">
                   <div className="flex items-center justify-between gap-2 mb-2">
                     <span className="eyebrow">{item.area}</span>
                     {item.status && <span className="font-mono text-caption text-text-muted whitespace-nowrap">{item.status}</span>}
@@ -76,7 +76,7 @@ export function Research() {
               </h3>
               <ul className="space-y-3">
                 {publications.map((pub, i) => (
-                  <li key={i} className="p-4 rounded-xl bg-surface border border-border">
+                  <li key={i} className="p-4 rounded-xl bg-surface border border-border transition-all duration-300 hover:border-accent/40 hover:-translate-y-0.5">
                     <div className="flex items-center gap-2 mb-1 flex-wrap">
                       <span className="eyebrow">{pub.type}</span>
                       {pub.venue && <span className="font-mono text-caption text-text-muted">· {pub.venue}</span>}
@@ -109,7 +109,7 @@ export function Research() {
               </h3>
               <ul className="space-y-3">
                 {technicalDocumentation.map((doc, i) => (
-                  <li key={i} className="p-4 rounded-xl bg-surface border border-border">
+                  <li key={i} className="p-4 rounded-xl bg-surface border border-border transition-all duration-300 hover:border-accent/40 hover:-translate-y-0.5">
                     <span className="eyebrow block mb-1">{doc.type}</span>
                     <h4 className="font-sans text-body font-semibold text-text-primary">{doc.title}</h4>
                     <a

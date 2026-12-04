@@ -21,12 +21,12 @@ export function Certifications() {
             <h3 className="font-sans text-xl font-semibold text-text-primary mb-5">Certifications</h3>
             <div className="grid md:grid-cols-2 gap-4">
               {certifications.map((cert: Certification, index: number) => (
-                <article key={index} className="rounded-2xl bg-surface border border-border p-6 flex items-start gap-4 transition-all duration-300 hover:border-accent/40">
-                  <div className="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center flex-shrink-0">
+                <article key={index} className="group relative rounded-2xl bg-surface border border-border p-6 flex items-start gap-4 transition-all duration-300 hover:border-accent/40 hover:-translate-y-0.5 hover:shadow-card-hover overflow-hidden card-shine">
+                  <div className="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:bg-accent/20 group-hover:scale-105">
                     <Award className="w-6 h-6 text-accent" aria-hidden="true" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h4 className="font-sans text-body-lg font-semibold text-text-primary">{cert.name}</h4>
+                    <h4 className="font-sans text-body-lg font-semibold text-text-primary transition-colors group-hover:text-accent">{cert.name}</h4>
                     <p className="text-body-sm font-medium text-text-secondary mt-0.5">{cert.issuer}</p>
                     <div className="mt-4 pt-3 border-t border-border flex flex-wrap items-center justify-between gap-2 text-caption">
                       <span className="font-mono text-text-muted bg-surface-elevated border border-border px-2.5 py-0.5 rounded-md">{cert.category || 'Cybersecurity'}</span>
@@ -42,9 +42,9 @@ export function Certifications() {
                           <ExternalLink className="w-3 h-3" aria-hidden="true" />
                         </a>
                       ) : (
-                        <span className="inline-flex items-center gap-1.5 font-mono text-text-muted">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-accent" aria-hidden="true" />
-                          {cert.date || 'Verified'} · verification link pending
+                        <span className="inline-flex items-center gap-1.5 font-mono font-medium text-accent">
+                          <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+                          {cert.date || 'Verified'}
                         </span>
                       )}
                     </div>

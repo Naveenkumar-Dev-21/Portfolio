@@ -76,8 +76,8 @@ export function Navbar() {
               <Link
                 key={item.label}
                 href={item.href}
-                className={`text-body-sm font-medium transition-colors px-3 py-1.5 rounded-md ${
-                  isActive ? 'text-accent' : 'text-text-secondary hover:text-text-primary'
+                className={`relative text-body-sm font-medium transition-colors px-3 py-1.5 rounded-md ${
+                  isActive ? 'text-accent' : 'text-text-secondary hover:text-text-primary hover:bg-surface/60'
                 }`}
               >
                 {item.label}
@@ -134,7 +134,7 @@ export function Navbar() {
             <Link
               key={item.label}
               href={item.href}
-              className="flex items-center justify-between p-3 rounded-lg bg-surface border border-border text-body font-medium text-text-secondary hover:text-accent hover:border-accent/30 transition-all"
+              className="flex items-center justify-between p-3 rounded-lg bg-surface border border-border text-body font-medium text-text-secondary hover:text-accent hover:border-accent/30 hover:translate-x-0.5 transition-all"
               onClick={closeMobileMenu}
             >
               <span>{item.label}</span>

@@ -30,7 +30,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
   const KindIcon = kindIcons[project.status] || Hammer
 
   return (
-    <article className="group flex flex-col min-w-0 rounded-2xl bg-surface border border-border hover:border-accent/40 transition-all duration-300 overflow-hidden">
+    <article className="group flex flex-col min-w-0 rounded-2xl bg-surface border border-border hover:border-accent/40 hover:-translate-y-0.5 hover:shadow-card-hover transition-all duration-300 overflow-hidden">
       {/* Thumbnail */}
       <div className="relative aspect-[16/10] bg-surface-elevated border-b border-border overflow-hidden">
         {project.screenshot ? (
@@ -87,7 +87,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
         <div className="flex flex-wrap gap-1.5 mb-5">
           {project.tags.map((tag, index) => (
-            <span key={index} className="font-mono text-caption text-text-secondary bg-surface-elevated border border-border px-2 py-0.5 rounded">
+            <span key={index} className="font-mono text-caption text-text-secondary bg-surface-elevated border border-border px-2 py-0.5 rounded transition-colors hover:border-accent/40 hover:text-accent">
               {tag}
             </span>
           ))}
