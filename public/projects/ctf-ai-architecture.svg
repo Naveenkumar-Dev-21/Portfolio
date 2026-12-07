@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="ctf_ai — AI-based CTF Solver architecture diagram">
+<title>ctf_ai — AI-based CTF Solver — architecture diagram</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8BDCCB"/></marker><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#2C3E35" stroke-width="0.6" opacity="0.5"/></pattern></defs>
+<rect width="1600" height="900" fill="#101915"/><rect width="1600" height="900" fill="url(#g)"/>
+<text x="64" y="86" fill="#8BDCCB" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" letter-spacing="4">RESEARCH PROTOTYPE · AI-ASSISTED SECURITY RESEARCH</text>
+<text x="64" y="132" fill="#E6EEEA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="40" font-weight="700">ctf_ai — AI-based CTF Solver</text>
+<path d="M364 390L466 300" stroke="#8BDCCB" stroke-width="2.5" fill="none" stroke-linejoin="round" marker-end="url(#a)" opacity="0.9"/>
+<path d="M364 440L466 520" stroke="#8BDCCB" stroke-width="2.5" fill="none" stroke-linejoin="round" marker-end="url(#a)" opacity="0.9"/>
+<path d="M670 370L670 446" stroke="#8BDCCB" stroke-width="2.5" fill="none" stroke-linejoin="round" marker-end="url(#a)" opacity="0.9"/>
+<path d="M870 535L976 450" stroke="#8BDCCB" stroke-width="2.5" fill="none" stroke-linejoin="round" marker-end="url(#a)" opacity="0.9"/>
+<path d="M1170 510L1170 596" stroke="#8BDCCB" stroke-width="2.5" fill="none" stroke-linejoin="round" marker-end="url(#a)" opacity="0.9"/>
+<path d="M1360 685L1440 685L1440 415L1366 415" stroke="#8BDCCB" stroke-width="2.5" fill="none" stroke-linejoin="round" marker-end="url(#a)" opacity="0.9"/>
+<rect x="64" y="330" width="300" height="170" rx="12" fill="#16221C" stroke="#8BDCCB" stroke-width="2"/>
+<rect x="64" y="330" width="6" height="170" rx="3" fill="#8BDCCB"/>
+<text x="90" y="370" fill="#E6EEEA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" font-weight="700">CTF Challenge</text>
+<text x="90" y="404" fill="#8FA39A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17">description</text>
+<text x="90" y="432" fill="#8FA39A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17">files &amp; hints</text>
+<rect x="470" y="200" width="400" height="170" rx="12" fill="#16221C" stroke="#8BDCCB" stroke-width="2"/>
+<rect x="470" y="200" width="6" height="170" rx="3" fill="#8BDCCB"/>
+<text x="496" y="240" fill="#E6EEEA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" font-weight="700">Semantic Retrieval</text>
+<text x="496" y="274" fill="#8FA39A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17">embeddings index</text>
+<text x="496" y="302" fill="#8FA39A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17">similar prior techniques</text>
+<rect x="470" y="450" width="400" height="170" rx="12" fill="#16221C" stroke="#8BDCCB" stroke-width="2"/>
+<rect x="470" y="450" width="6" height="170" rx="3" fill="#8BDCCB"/>
+<text x="496" y="490" fill="#E6EEEA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" font-weight="700">Contextual Reasoning</text>
+<text x="496" y="524" fill="#8FA39A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17">challenge context</text>
+<text x="496" y="552" fill="#8FA39A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17">+ retrieved knowledge</text>
+<rect x="980" y="320" width="380" height="190" rx="12" fill="#16221C" stroke="#D6A66B" stroke-width="2"/>
+<rect x="980" y="320" width="6" height="190" rx="3" fill="#D6A66B"/>
+<text x="1006" y="360" fill="#E6EEEA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" font-weight="700">Solver Agent</text>
+<text x="1006" y="394" fill="#8FA39A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17">autonomous</text>
+<text x="1006" y="422" fill="#8FA39A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17">plans next action</text>
+<text x="1006" y="450" fill="#8FA39A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17">iterates on results</text>
+<rect x="980" y="600" width="380" height="170" rx="12" fill="#16221C" stroke="#8BDCCB" stroke-width="2"/>
+<rect x="980" y="600" width="6" height="170" rx="3" fill="#8BDCCB"/>
+<text x="1006" y="640" fill="#E6EEEA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" font-weight="700">Secure Sandbox</text>
+<text x="1006" y="674" fill="#8FA39A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17">isolated execution</text>
+<text x="1006" y="702" fill="#8FA39A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17">of solver actions</text>
+<text x="415.0" y="350.0" text-anchor="middle" fill="#8FA39A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" stroke="#101915" stroke-width="8" paint-order="stroke" stroke-linejoin="round">embed</text>
+<text x="670.0" y="413.0" text-anchor="middle" fill="#8FA39A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" stroke="#101915" stroke-width="8" paint-order="stroke" stroke-linejoin="round">context</text>
+<text x="1170.0" y="558.0" text-anchor="middle" fill="#8FA39A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" stroke="#101915" stroke-width="8" paint-order="stroke" stroke-linejoin="round">execute</text>
+<text x="1400.0" y="690.0" text-anchor="middle" fill="#8FA39A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" stroke="#101915" stroke-width="8" paint-order="stroke" stroke-linejoin="round">observe</text>
+<text x="64" y="856" fill="#8FA39A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" letter-spacing="3">CONCEPTUAL ARCHITECTURE · RESEARCH PROTOTYPE — SEE REPOSITORY FOR DETAILS</text>
+</svg>

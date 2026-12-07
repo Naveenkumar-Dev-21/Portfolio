@@ -1,1 +1,9 @@
-{}
+{
+  "[project]/components/world/forest-scene.tsx [app-client] (ecmascript, next/dynamic entry)": {
+    "id": "[project]/components/world/forest-scene.tsx [app-client] (ecmascript, next/dynamic entry)",
+    "files": [
+      "static/chunks/components_world_1v1te8tir869g._.js",
+      "static/chunks/node_modules_0eoi778x7e_u2._.js"
+    ]
+  }
+}

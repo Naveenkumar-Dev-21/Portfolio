@@ -13,6 +13,7 @@ const config: Config = {
         background: 'rgb(var(--background))',
         surface: 'rgb(var(--surface))',
         'surface-elevated': 'rgb(var(--surface-elevated))',
+        forest: 'rgb(var(--forest))',
         border: 'rgb(var(--border))',
         'text-primary': 'rgb(var(--text-primary))',
         'text-secondary': 'rgb(var(--text-secondary))',
@@ -25,7 +26,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-jetbrains-mono)', 'ui-monospace', 'monospace'],
+        mono: ['var(--font-geist-mono)', 'ui-monospace', 'monospace'],
       },
       fontSize: {
         'hero': ['clamp(2.75rem, 7vw, 4.5rem)', { lineHeight: '1.05', letterSpacing: '-0.02em' }],

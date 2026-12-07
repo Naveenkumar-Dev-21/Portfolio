@@ -59,6 +59,9 @@ export interface Project {
   screenshotAlt?: string
   screenshotWidth?: number
   screenshotHeight?: number
+  /** Architecture diagram (SVG) derived only from the project description — shown when no screenshot exists. */
+  diagram?: string
+  diagramAlt?: string
 }
 
 export interface CTFPlatform {

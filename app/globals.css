@@ -3,38 +3,39 @@
 @tailwind utilities;
 
 /* ============================================================
-   FORESTRANGER — Premium Security Portfolio
-   Design tokens. Dark-first; light mode retained (theme toggle).
+   FORESTRANGER — THE LOST SIGNAL
+   Design tokens. Forest-dark primary palette (#101915, #24372D, #8BDCCB, #DDE4DF).
+   Light mode retained for Classic Portfolio theme toggle.
    ============================================================ */
 
 @layer base {
   :root {
-    /* Light mode (secondary). Dark tokens live under `.dark`. */
-    --background: 248 249 250;
+    --background: 244 247 245;
     --surface: 255 255 255;
-    --surface-elevated: 241 243 245;
-    --border: 226 230 234;
-    --text-primary: 24 28 32;
-    --text-secondary: 82 92 102;
-    --text-muted: 104 113 126;
-    --accent: 63 161 63;
-    --accent-muted: 53 138 53;
-    --accent-glow: 99 179 99;
+    --surface-elevated: 235 241 238;
+    --forest: 36 55 45;
+    --border: 211 222 216;
+    --text-primary: 18 28 23;
+    --text-secondary: 72 86 78;
+    --text-muted: 96 112 103;
+    --accent: 26 143 122;
+    --accent-muted: 20 116 99;
+    --accent-glow: 139 220 203;
     --cyber-danger: 185 28 28;
   }
 
   .dark {
-    /* Premium professional palette */
-    --background: 11 13 16; /* #0B0D10 */
-    --surface: 18 22 28; /* #12161C */
-    --surface-elevated: 21 26 33; /* #151A21 */
-    --border: 37 43 51; /* #252B33 */
-    --text-primary: 241 243 245; /* #F1F3F5 */
-    --text-secondary: 146 155 168; /* #929BA8 */
-    --text-muted: 139 147 161; /* #8B93A1 */
-    --accent: 139 226 139; /* #8BE28B */
-    --accent-muted: 111 200 111;
-    --accent-glow: 139 226 139;
+    --background: 16 25 21; /* #101915 */
+    --surface: 23 36 30; /* #17241E */
+    --surface-elevated: 36 55 45; /* #24372D */
+    --forest: 36 55 45; /* #24372D */
+    --border: 47 71 59; /* #2F473B */
+    --text-primary: 221 228 223; /* #DDE4DF */
+    --text-secondary: 146 157 150; /* #929D96 */
+    --text-muted: 125 138 130;
+    --accent: 139 220 203; /* #8BDCCB */
+    --accent-muted: 106 195 176;
+    --accent-glow: 139 220 203;
     --cyber-danger: 248 113 113;
   }
 
@@ -57,7 +58,6 @@
     @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-background;
   }
 
-  /* Quiet, premium scrollbar */
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
@@ -73,17 +73,29 @@
     background: rgb(var(--text-muted) / 0.8);
   }
 
-  /* Skip link */
   .skip-link {
-    @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100]
-      focus:bg-accent focus:text-[#0B0D10] focus:px-4 focus:py-2 focus:rounded-md focus:font-medium;
+    @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[120]
+      focus:bg-accent focus:text-[#101915] focus:px-4 focus:py-2 focus:rounded-md focus:font-medium;
   }
 }
 
 @layer components {
-  /* Consistent section label / eyebrow */
   .eyebrow {
     @apply font-mono text-caption font-medium uppercase tracking-[0.14em] text-text-muted;
+  }
+
+  .hud-glass {
+    background: rgba(16, 25, 21, 0.78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(139, 220, 203, 0.18);
+  }
+
+  .hud-glass-strong {
+    background: rgba(16, 25, 21, 0.9);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(139, 220, 203, 0.24);
   }
 
   .prose {
@@ -99,7 +111,6 @@
     @apply text-text-primary font-medium;
   }
 
-  /* Card */
   .hud-card {
     @apply relative bg-surface-elevated/80 backdrop-blur-sm border border-border rounded-xl transition-all duration-300;
   }
@@ -114,8 +125,6 @@
     @apply border-accent/40;
   }
 
-
-  /* Subtle premium sheen on hover */
   .card-shine::after {
     content: '';
     position: absolute;
@@ -129,7 +138,6 @@
     transform: translateX(120%);
   }
 
-  /* Interactive lift */
   .lift {
     transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
   }
@@ -139,7 +147,6 @@
     box-shadow: 0 12px 30px -16px rgba(0, 0, 0, 0.6);
   }
 
-  /* Kept for compatibility — flattened to premium style */
   .cyber-brackets {
     @apply relative;
   }
@@ -201,7 +208,46 @@
   }
 }
 
-/* Scroll reveal (respects reduced motion) */
+/* 3D HUD feedback: reticle hit-marker, shield-hit vignette, toast entry */
+@keyframes hudHitMarker {
+  0% {
+    opacity: 1;
+    transform: scale(1.45) rotate(45deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1) rotate(45deg);
+  }
+}
+@keyframes hudDamage {
+  0% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes hudToastIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hud-hitmarker {
+  animation: hudHitMarker 0.32s ease-out forwards;
+}
+.hud-damage {
+  animation: hudDamage 0.55s ease-out forwards;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(224, 82, 82, 0.38) 100%);
+}
+.hud-toast {
+  animation: hudToastIn 0.25s ease-out both;
+}
+
 .reveal {
   min-width: 0;
   opacity: 0;

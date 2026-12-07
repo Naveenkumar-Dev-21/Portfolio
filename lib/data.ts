@@ -183,6 +183,9 @@ export const projects = [
     tags: ['Desktop', 'Billing', 'Inventory', 'Java', 'SQL'],
     href: 'https://github.com/Naveenkumar-Dev-21',
     githubHref: 'https://github.com/Naveenkumar-Dev-21',
+    diagram: '/projects/retail-billing-architecture.svg',
+    diagramAlt:
+      'Architecture diagram: store counter barcode input feeds billing, invoice generation and customer history inside a Java desktop app, with stock management and low-inventory alerts backed by a SQL database',
   },
   {
     id: 'PRJ-003',
@@ -195,6 +198,9 @@ export const projects = [
     tags: ['Wazuh Manager', 'Wazuh Indexer', 'Elasticsearch', 'SIEM', 'Syslog'],
     href: 'https://github.com/Naveenkumar-Dev-21',
     githubHref: 'https://github.com/Naveenkumar-Dev-21',
+    diagram: '/projects/wazuh-siem-lab-architecture.svg',
+    diagramAlt:
+      'Architecture diagram: Wazuh agents and Syslog sources feed the Wazuh Manager on a self-hosted bare-metal server, which sends alerts to the Elasticsearch-based Wazuh Indexer for analyst triage and rule fine-tuning',
   },
   {
     id: 'PRJ-004',
@@ -321,8 +327,9 @@ export const aboutMe = 'Beyond offensive security and software engineering, I ha
 
 export const siteConfig = {
   name: 'FORESTRANGER',
-  title: 'FORESTRANGER — Naveenkumar Varatharajan | Security Researcher, Penetration Tester & Software Engineer',
-  description: 'FORESTRANGER — portfolio of Naveenkumar Varatharajan. Security researcher, penetration tester, and software engineer: authorized penetration testing, vulnerability research with responsible disclosure, Wazuh SIEM security monitoring, and production software engineering.',
+  subtitle: 'THE LOST SIGNAL',
+  title: 'FORESTRANGER — The Lost Signal | Naveenkumar Varatharajan',
+  description: 'FORESTRANGER — The Lost Signal. Interactive 3D exploration portfolio of Naveenkumar Varatharajan: security researcher, penetration tester, and software engineer.',
   url: 'https://forestranger.dev',
   ogImage: '/og-image.svg',
   productionUrl: 'https://forestranger.dev',
@@ -374,6 +381,9 @@ export const activeExperiments = [
       'Public research project exploring semantic retrieval, embeddings, autonomous solver agents, secure sandboxing, and contextual reasoning for CTF challenges.',
     href: 'https://github.com/Naveenkumar-Dev-21/ctf_ai',
     linkLabel: 'ctf_ai repository',
+    diagram: '/projects/ctf-ai-architecture.svg',
+    diagramAlt:
+      'Conceptual architecture diagram: a CTF challenge is embedded for semantic retrieval and combined into contextual reasoning, driving an autonomous solver agent whose actions run in a secure sandbox and feed back as observations',
   },
   {
     id: 'exp-training',
@@ -461,5 +471,63 @@ export const achievements = [
     organization: 'Cylab Academy',
     href: 'https://learn.cylabacademy.org/users/ForestRanger',
     category: 'CTF' as const,
+  },
+]
+
+export const cyberLabSkillGroups = [
+  {
+    label: 'Programming',
+    items: ['Python', 'Bash', 'Java', 'JavaScript', 'TypeScript', 'SQL'],
+  },
+  {
+    label: 'Cybersecurity',
+    items: [
+      'Penetration Testing',
+      'Vulnerability Assessment',
+      'Web Vulnerability Scanning',
+      'Reconnaissance',
+      'Service Enumeration',
+      'Privilege Escalation',
+      'Security Monitoring',
+      'Blue Team Fundamentals',
+      'Threat Intelligence',
+      'Nmap',
+      'Nuclei',
+      'Nikto',
+      'Wazuh',
+      'Burp Suite',
+      'Wireshark',
+    ],
+  },
+  {
+    label: 'AI and Machine Learning',
+    items: [
+      'AI-based CTF Solver Project (ctf_ai)',
+      'Semantic Retrieval & Embeddings',
+      'Autonomous Solver Agents',
+      'Contextual Reasoning',
+      'Vulnerability Research',
+    ],
+  },
+  {
+    label: 'Web Development',
+    items: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS', 'Next.js'],
+  },
+  {
+    label: 'Linux and Infrastructure',
+    items: [
+      'Linux Administration',
+      'Self-Hosting',
+      'AWS EC2',
+      'AWS S3',
+      'Wazuh Manager & Indexer',
+      'Elasticsearch',
+      'Syslog',
+      'Networking',
+    ],
+  },
+  {
+    label: 'Development Tools',
+    items: ['Git', 'GitHub', 'Docker', 'Kali Linux', 'SSH', 'Linux Security Utilities', 'Technical Documentation'],
   },
 ]

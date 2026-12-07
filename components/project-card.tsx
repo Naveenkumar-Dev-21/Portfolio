@@ -42,6 +42,21 @@ export function ProjectCard({ project }: ProjectCardProps) {
             className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
             loading="lazy"
           />
+        ) : project.diagram ? (
+          <>
+            <Image
+              src={project.diagram}
+              alt={project.diagramAlt || `${project.name} architecture diagram`}
+              fill
+              unoptimized
+              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              className="object-contain bg-[#101915]"
+              loading="lazy"
+            />
+            <span className="absolute bottom-3 left-3 font-mono text-[10px] px-1.5 py-0.5 rounded bg-background/85 border border-border text-text-secondary">
+              ARCHITECTURE DIAGRAM
+            </span>
+          </>
         ) : (
           /* Honest placeholder when no real screenshot exists — not a fake screenshot */
           <div className="absolute inset-0 flex flex-col justify-between p-4" aria-hidden="true">

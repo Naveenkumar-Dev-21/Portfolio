@@ -2,12 +2,17 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
-import { Menu, X, Download, ArrowUpRight } from 'lucide-react'
+import { Menu, X, Download, ArrowUpRight, Compass } from 'lucide-react'
 import { navItems, personalInfo, siteConfig } from '@/lib/data'
 import { NavItem } from '@/lib/types'
 import { ThemeToggle } from './theme-toggle'
 
-export function Navbar() {
+interface NavbarProps {
+  onSwitchTo3D?: () => void
+  webglSupported?: boolean
+}
+
+export function Navbar({ onSwitchTo3D, webglSupported = true }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('')
@@ -86,7 +91,18 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden md:flex items-center gap-2.5">
+          {onSwitchTo3D && webglSupported && (
+            <button
+              type="button"
+              onClick={onSwitchTo3D}
+              className="inline-flex items-center gap-1.5 text-caption font-mono font-semibold text-[#101915] bg-accent hover:bg-accent-muted rounded-lg px-3 py-1.5 transition-colors"
+              aria-label="Switch to 3D Exploration mode"
+            >
+              <Compass className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>3D EXPLORATION</span>
+            </button>
+          )}
           <a
             href={personalInfo.resume}
             download
@@ -106,6 +122,17 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-2 md:hidden">
+          {onSwitchTo3D && webglSupported && (
+            <button
+              type="button"
+              onClick={onSwitchTo3D}
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-accent text-[#101915] font-mono text-[11px] font-semibold"
+              aria-label="Switch to 3D Exploration mode"
+            >
+              <Compass className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>3D</span>
+            </button>
+          )}
           <ThemeToggle />
           <button
             className="p-2 text-text-primary hover:text-accent transition-colors border border-border rounded-lg bg-surface/50"

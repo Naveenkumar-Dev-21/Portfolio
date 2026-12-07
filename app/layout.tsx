@@ -1,9 +1,6 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, JetBrains_Mono } from 'next/font/google'
+import { Inter, Geist_Mono } from 'next/font/google'
 import './globals.css'
-import { Navbar } from '@/components/navbar'
-import { Footer } from '@/components/footer'
-import { CustomCursor } from '@/components/custom-cursor'
 import { personalInfo, siteConfig } from '@/lib/data'
 
 const inter = Inter({
@@ -13,15 +10,15 @@ const inter = Inter({
   preload: true,
 })
 
-const jetbrainsMono = JetBrains_Mono({
+const geistMono = Geist_Mono({
   subsets: ['latin'],
-  variable: '--font-jetbrains-mono',
+  variable: '--font-geist-mono',
   display: 'swap',
   preload: true,
 })
 
 export const viewport: Viewport = {
-  themeColor: '#0B0D10',
+  themeColor: '#101915',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -123,7 +120,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`dark ${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`dark ${inter.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <head>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <script
@@ -135,7 +132,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 } catch (e) {}
                 try {
                   var theme = localStorage.getItem('theme');
-                  // Dark-first design; only an explicit saved choice overrides.
                   var isDark = theme ? theme === 'dark' : true;
                   document.documentElement.classList.toggle('dark', isDark);
                 } catch (e) {}
@@ -147,12 +143,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-screen flex flex-col bg-background text-text-primary">
         <noscript><style>{`.reveal{opacity:1!important;transform:none!important}`}</style></noscript>
         <a href="#main-content" className="skip-link">Skip to main content</a>
-        <Navbar />
-        <main className="flex-1 pt-16" id="main-content">
-          {children}
-        </main>
-        <Footer />
-        <CustomCursor />
+        {children}
       </body>
     </html>
   )
